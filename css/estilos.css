@@ -1,0 +1,1161 @@
+html {
+  scroll-behavior: smooth;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* body {
+  color: white;
+} */
+body {
+  font-family: "Montserrat", sans-serif;
+  color: white;
+  background-color: #1e1e1e;
+}
+
+/* ---------------- CONTAINER GENÉRICO ---------------- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ---------------- TOP BAR ---------------- */
+
+.top-bar {
+  background-color: rgba(122, 103, 88, 0.9);
+  color: white;
+  padding: 1px 20px;
+  font-size: 14px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1001;
+}
+
+.contact-info span {
+  margin-right: 15px;
+}
+
+.right-options {
+  display: flex;
+  align-items: center;
+}
+
+.right-options span {
+  margin-left: 20px;
+}
+
+.language-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.language-selector select {
+  background-color: transparent;
+  color: white;
+  border: none;
+  font-size: 14px;
+  padding: 4px 8px;
+  appearance: none;
+  background-image: none;
+  cursor: pointer;
+}
+
+.language-selector option {
+  color: black;
+}
+
+.flag-icon {
+  width: 24px;
+  height: 16px;
+  object-fit: cover;
+}
+
+/* ---------------- NAVBAR ---------------- */
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: center;
+  padding: 15xpx 0;
+  gap: 50px;
+  position: fixed;
+  top: 46px; /* justo debajo de la top-bar */
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.7); /* Fondo para que se vea al scrollear */
+}
+
+.navbar a {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  position: relative; /* NECESARIO para ::after */
+  transition: color 0.3s ease;
+}
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background-color: #9f8b7b;
+  bottom: 0;
+  left: 0;
+  transition: width 0.3s ease-in-out;
+}
+
+.navbar a:hover {
+  color: #9f8b7b;
+}
+
+.navbar a:hover::after {
+  width: 100%;
+}
+
+/* ---------------- HERO SECTION ---------------- */
+.hero-section {
+  background-image: url("../img/fondo.png");
+  background-size: cover;
+  background-position: center;
+  height: 600px;
+  position: relative;
+}
+
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  z-index: 2;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 768px) {
+  .top-bar .container {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .contact-info,
+  .right-options {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 5px;
+  }
+
+  .right-options span {
+    margin-left: 10px;
+  }
+
+  .hero-section {
+    height: 300px;
+  }
+}
+
+/* SECCIÓN: La Barbería */
+.la-barberia {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 40px;
+  background-color: #2c1f19;
+  color: #fff;
+  gap: 40px;
+  scroll-margin-top: 116px;
+}
+
+.la-barberia-contenido {
+  flex: 1;
+}
+
+.la-barberia h2 {
+  font-size: 28px;
+  text-align: left;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.la-barberia h2::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 60px; /* Ajustá el largo de la línea */
+  height: 2px;
+  background-color: white;
+}
+
+.la-barberia p {
+  font-size: 12px;
+  text-align: left;
+  margin-bottom: 19px;
+  line-height: 1.9;
+}
+
+.la-barberia-imagen {
+  flex: 1;
+  text-align: right;
+}
+
+.la-barberia-imagen img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 10px;
+}
+
+/* SECCIÓN: Barberos */
+.barberos {
+  background-image: url("../img/fondo2.png");
+  padding: 50px 40px;
+  scroll-margin-top: 116px;
+}
+
+.barberos h2 {
+  font-size: 28px;
+  text-align: left;
+  position: relative;
+  margin-bottom: 20px;
+}
+.barberos h2::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 60px; /* Ajustá el largo de la línea */
+  height: 2px;
+  background-color: white;
+}
+
+.barberos .intro {
+  font-size: 14px;
+  margin-bottom: 30px;
+  color: #ddd;
+}
+
+.barberos-grid-manual {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.barbero-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.barbero-card.grande {
+  grid-column: span 2;
+  height: 300px;
+}
+
+.barbero-card.chica {
+  width: 100%;
+  height: 100%;
+}
+
+.barbero-card {
+  background-color: #1b1b1b;
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.barbero-card:hover {
+  transform: scale(1.03);
+}
+
+.barbero-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.barbero-card .info {
+  padding: 10px;
+  background-color: #3a2a22;
+}
+
+.barbero-card .info h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.barbero-card .info p {
+  margin: 5px 0 0;
+  font-size: 14px;
+  color: #ccc;
+}
+/*responsive*/
+@media screen and (max-width: 992px) {
+  .barberos-grid-manual {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .barbero-card.grande {
+    grid-column: span 2;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .barberos-grid-manual {
+    grid-template-columns: 1fr;
+  }
+
+  .barbero-card.grande,
+  .barbero-card.chica {
+    grid-column: span 1;
+    height: auto;
+  }
+}
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* --- Estilos Generales --- */
+.header {
+  color: white; /* Asumiendo que el header superior es blanco */
+  padding: 20px;
+  text-align: center;
+}
+
+.contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+}
+
+.item {
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.item h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.item p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* --- SECCIÓN: Servicios --- */
+.servicios {
+  background-color: #2c1f19;
+  color: white;
+  padding: 50px 40px;
+  scroll-margin-top: 116px; /* Ajuste para el scroll si tienes un menú fijo */
+}
+
+/* Estilos específicos para el título principal de la sección servicios */
+.servicios .header h1 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  text-align: left;
+  position: relative;
+  padding-left: 40px;
+}
+
+.servicios .header h1::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 40px;
+  width: 60px;
+  height: 2px;
+  background-color: white;
+}
+
+/* Estilos específicos para los items dentro de la sección .servicios */
+.servicios .item {
+  background-color: #1b1b1b;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.servicios .item:hover {
+  transform: scale(1.02);
+}
+
+.servicios .item p {
+  line-height: 1.6;
+}
+
+/* --- SECCIÓN: Promociones --- */
+.promociones {
+  background-color: white; /* Fondo blanco para esta sección */
+  padding: 50px 40px; /* Puedes ajustar el padding según necesites */
+  margin-top: 0; /* Mantiene la separación con la sección anterior */
+}
+.promociones h2 {
+  font-size: 28px;
+  text-align: center;
+  position: relative;
+  margin-bottom: 20px;
+  color: #040101;
+}
+
+/* Estilos específicos para los items dentro de la sección .promociones */
+.promociones .item {
+  background-color: #040101; /* Un gris claro para los items dentro de promociones, si no es blanco puro */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+/* footer */
+.reserva {
+  background-color: #3a2b2b;
+  color: white;
+  text-align: center;
+  padding: 50px 20px;
+  scroll-margin-top: 116px;
+}
+
+.btn-turno {
+  background-color: #555;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 16px;
+  margin-top: 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-turno:hover {
+  background-color: #444;
+}
+
+.info-footer {
+  background-color: #1a1a1a;
+  padding: 50px 20px;
+  color: white;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-section h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #fff;
+}
+
+.mapa {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 8px;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 4px;
+  border: none;
+}
+
+.newsletter-form button {
+  padding: 10px 15px;
+  background-color: #9f8b7b;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.redes-sociales {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.redes-sociales li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  text-decoration: none;
+}
+
+.redes-sociales li img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.footer {
+  background-color: #111;
+  text-align: center;
+  padding: 20px;
+  color: #aaa;
+  font-size: 14px;
+}
+.redes-sociales li img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+/* Login */
+#divIngreso {
+  background-color: #2a1e1e;
+  color: #fff;
+  padding: 30px;
+  width: 300px;
+  margin-top: 120px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#divIngreso h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: #f4c542;
+}
+
+#formLogin label {
+  display: block;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+#formLogin input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 8px;
+  background-color: #3a2f2f;
+  color: #fff;
+}
+
+#formLogin input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 8px;
+  background-color: #3a2f2f;
+  color: #fff;
+}
+
+#btnIngresar {
+  width: 100%;
+  padding: 10px;
+  background-color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s;
+}
+
+#btnIngresar:hover {
+  background-color: #d6a71a;
+}
+
+#btnLoginForm {
+  width: 100%;
+  padding: 10px;
+  background-color: #ceb05f;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s;
+}
+
+#btnLoginForm:hover {
+  background-color: #d6a71a;
+}
+
+/* .contenedor-tabla {
+  overflow-x: auto;
+} */
+
+#divTablaAdmin {
+  max-width: 1000px;
+  margin: 80px auto 40px auto;
+  padding: 20px;
+  background-color: #1a1a1a;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.h2-reservas {
+  font-size: 2.2rem;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #ffffff;
+  display: inline-block;
+  width: auto;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contenedor-tabla {
+  overflow-x: auto;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #262626;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+thead {
+  background-color: #3a3a3a;
+}
+
+th,
+td {
+  padding: 1.2rem;
+  text-align: left;
+  color: #e0e0e0;
+  border-bottom: 1px solid #4f4f4f;
+}
+
+th {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+tbody tr:hover {
+  background-color: #383838;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  #divTablaAdmin {
+    margin: 40px 15px;
+    padding: 15px;
+  }
+
+  .h2-reservas {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+
+  th,
+  td {
+    padding: 0.8rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Servicios */
+
+#SeleccionServicios {
+  max-width: 600px;
+  margin: auto;
+  background-color: #3a2a22;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* Pantalla de servicios */
+.lista-servicios {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.servicio {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #ccc;
+  padding: 15px;
+  border-radius: 10px;
+  background-color: #fafafa;
+}
+
+.tipoServicio {
+  color: black;
+}
+
+.info-servicio h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.info-servicio p {
+  margin: 5px 0 0;
+  font-size: 16px;
+  color: #666;
+}
+
+.btn-agendar,
+.btn-reservar,
+.btn-filtro,
+.btn-dia, /* Este estilo para .btn-dia ya no será usado directamente por los slides de Swiper,
+             pero lo mantengo por si lo usas en otro lugar o para referencia. */
+.btn-hora,
+#btnReservarAca {
+  background-color: #7a4f33;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.2s ease;
+}
+
+.btn-agendar:hover,
+.btn-reservar:hover,
+.btn-filtro:hover,
+.btn-dia:hover,
+.btn-hora:hover,
+#btnReservarAca:hover {
+  background-color: #5e3d26;
+}
+
+/* El .grupo-dias original ya no es el contenedor directo del carrusel,
+   pero mantengo las reglas si hay otros usos. */
+.grupo-dias {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  padding: 10px 0;
+  scroll-behavior: smooth;
+}
+
+.grupo-dias::-webkit-scrollbar {
+  height: 8px;
+}
+
+.grupo-dias::-webkit-scrollbar-thumb {
+  background-color: #7a4f33;
+  border-radius: 4px;
+}
+
+/* --- Estilos para el carrusel de Swiper.js --- */
+.calendar-swiper-container {
+  width: 100%;
+  max-width: 600px; /* Ajusta el ancho máximo según necesites */
+  height: 110px; /* Altura del carrusel */
+  margin: 20px auto; /* Centra el carrusel y le da margen */
+  overflow: hidden;
+  position: relative;
+}
+
+.swiper-wrapper {
+  display: flex !important; /* Asegura que los slides estén en fila */
+}
+
+.swiper-slide {
+  width: 60px !important;
+  flex-shrink: 0;
+  margin-right: 8px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px; /* Bordes redondeados */
+  padding: 5px 0px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  min-width: 50px; /* Ancho mínimo para el chip */
+  text-decoration: none;
+  color: #eceaea;
+  border: 1px solid #ddd;
+  height: 70px; /* Altura del chip */
+}
+
+.chip-border-new {
+  border: 1px solid #e0e0e0;
+}
+
+.chip:hover {
+  background-color: #e6e6e6;
+}
+
+/* Clase 'active' para el día seleccionado en el carrusel */
+.chip.active {
+  background-color: #007bff; /* Color para el día seleccionado */
+  color: white;
+  border-color: #007bff;
+}
+
+/* Colores de los "markers" */
+.marker {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-top: 5px;
+}
+
+.markerRed .marker {
+  background-color: red;
+}
+
+.markerYellow .marker {
+  background-color: yellow;
+}
+
+.markerGreen .marker {
+  background-color: green;
+}
+
+/* Estilos para el texto de los días dentro del chip */
+.text-h5 {
+  font-size: 0.8em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.b-font-h4 {
+  font-size: 1.2em;
+  font-weight: bold;
+  padding-bottom: 2px;
+}
+
+.muted {
+  color: #999;
+  border-color: #eee;
+}
+
+/* Estilos para las flechas de navegación de Swiper */
+.swiper-button-prev,
+.swiper-button-next {
+  color: #007bff !important; /* Color de las flechas de navegación */
+  top: 50% !important; /* Centra verticalmente las flechas */
+  transform: translateY(-50%) !important;
+}
+.swiper-button-prev {
+  left: 0px !important; /* Ajusta la posición de la flecha izquierda */
+}
+.swiper-button-next {
+  right: 0px !important; /* Ajusta la posición de la flecha derecha */
+}
+/* --- Fin de estilos para el carrusel de Swiper.js --- */
+
+.grupo-horas,
+.grupo-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+/* La clase .seleccionado se usará para los días y horas seleccionadas,
+   asegúrate de que tenga suficiente especificidad o usa .chip.active para el carrusel. */
+.seleccionado {
+  background-color: #dcd7d2 !important;
+  color: white; /* Asegúrate de que el texto también sea visible */
+}
+
+select {
+  width: 100%;
+  padding: 8px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  margin-top: 10px;
+}
+
+/* --- Estilos para la Pantalla de Datos del Cliente (pantallaDatosCliente) --- */
+
+/* Estilos para el resumen de la reserva */
+.resumen-reserva {
+  background-color: #e9ecef;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 25px;
+  font-size: 15px;
+  color: #495057;
+}
+
+.resumen-reserva h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #343a40;
+  font-size: 18px;
+  border-bottom: 1px solid #ced4da;
+  padding-bottom: 5px;
+}
+
+.resumen-reserva p {
+  margin: 5px 0;
+}
+
+.resumen-reserva strong {
+  color: #000;
+}
+
+/* Contenedor para cada campo de formulario */
+.campo-formulario {
+  margin-bottom: 18px; /* Espacio entre los campos */
+}
+
+.campo-formulario label {
+  display: block; /* Cada etiqueta en su propia línea */
+  margin-bottom: 8px; /* Espacio entre etiqueta y input */
+  font-weight: bold;
+  color: #555;
+}
+
+.campo-formulario input[type="text"],
+.campo-formulario input[type="tel"],
+.campo-formulario input[type="email"],
+.campo-formulario textarea {
+  width: calc(100% - 20px); /* Ancho completo menos padding */
+  padding: 10px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  font-size: 16px;
+  box-sizing: border-box; /* Incluye padding y border en el ancho */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campo-formulario input[type="text"]:focus,
+.campo-formulario input[type="tel"]:focus,
+.campo-formulario input[type="email"]:focus,
+.campo-formulario textarea:focus {
+  border-color: #7a4f33; /* Color al enfocar */
+  box-shadow: 0 0 0 0.2rem rgba(122, 79, 51, 0.25); /* Sombra al enfocar */
+  outline: none; /* Eliminar el contorno por defecto del navegador */
+}
+
+.campo-formulario textarea {
+  resize: vertical; /* Permitir redimensionar solo verticalmente */
+  min-height: 80px; /* Altura mínima para el área de texto */
+}
+
+
+/* Estilos para el mensaje de éxito */
+.mensaje-exito {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #d4edda; /* Verde claro */
+  color: #155724; /* Verde oscuro */
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+  border: 1px solid #c3e6cb;
+}
+
+.mensaje-exito p {
+  margin: 0; /* Elimina márgenes de los párrafos dentro del mensaje de éxito */
+}
+
+/* El #mensajeConfirmacion original ya no es el mensaje principal de éxito,
+   pero mantengo sus estilos por si aún se usa en alguna parte de tu JS.
+   Recomiendo usar .mensaje-exito para el mensaje de confirmación final. */
+#mensajeConfirmacion {
+  margin-top: 20px;
+  padding: 10px;
+  background-color: #c8e6c9;
+  color: #2e7d32;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: bold;
+}
+
+
+
+/* Estilos para el contenedor de botones de navegación (volver y avanzar) */
+.acciones-navegacion {
+  display: flex;
+  justify-content: space-between; /* Para que el botón de volver y el principal estén en los extremos */
+  align-items: center;
+  margin-top: 25px; /* Espacio superior */
+  gap: 15px; /* Espacio entre los botones */
+}
+
+/* Estilo para el botón de volver */
+.btn-volver {
+  background-color: #6c757d; /* Un color gris para el botón de volver */
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.2s ease;
+  flex-grow: 1; /* Permite que el botón ocupe espacio si no hay otro */
+}
+
+.btn-volver:hover {
+  background-color: #5a6268;
+}
+
+.btn-reservar {
+  flex-grow: 1; /* Para que ocupe el mismo espacio que el botón de volver */
+}
+
+.chip.active {
+  background-color: #007bff !important;
+  color: #fff !important;
+  border: 2px solid #fff !important;
+}
+
+/* --- Ocultar top-bar en móvil/tablet --- */
+@media (max-width: 768px) {
+  .top-bar {
+    display: none;
+  }
+}
+
+/* --- Menú hamburguesa --- */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: white;
+  position: absolute;
+  right: 20px;
+  top: 10px;
+  z-index: 2000;
+}
+
+/* Estilo del contenedor de enlaces */
+.nav-links {
+  display: flex;
+  gap: 50px;
+  z-index: 1001;
+}
+
+/* Responsive navbar: menú hamburguesa */
+@media (max-width: 768px) {
+  .navbar {
+    justify-content: space-between;
+    padding: 10px 20px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #222;
+    padding: 10px 0;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .nav-links a {
+    text-align: center;
+    padding: 12px 0;
+    border-top: 1px solid #444;
+    font-size: 15px;
+  }
+
+  #btnResponsiveLogout {
+        display: block !important;
+  }
+
+  #linkLogin {
+    display: block !important;
+  } 
+
+}
+
+/* Ocultar por defecto */
+#btnResponsiveLogout {
+    display: none;
+}
+
+#linkLogin {
+    display: none;
+}
+

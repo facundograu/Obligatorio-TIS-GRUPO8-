@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Estilos propios -->
+    <script src="JS/biblioteca.js"></script>
+    <script src="JS/clases.js"></script>
+    <script src="JS/codigo.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="css/estilos.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome para iconos -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      integrity="sha512-...tu_hash..."
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <title>Barbería Estilo Clasico</title>
+  </head>
+
+  <body>
+    <!-- Barra superior -->
+    <header class="top-bar">
+      <div class="container top-bar-content">
+        <span><i class="fas fa-phone"></i> +598 2400 9919 </span>
+        <span
+          ><i class="fas fa-calendar-alt"></i> Lunes a Sábados 9 a 18 hs</span
+        >
+
+        <div class="language-selector">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Flag_of_Uruguay.svg"
+            alt="Bandera de Uruguay"
+            class="flag-icon"
+          />
+          <select>
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <!-- Mostrar login por defecto  -->
+        <span id="loginTopbar">
+          <button id="btnIngresar" onclick="mostrarLogin()">Ingresar</button>
+        </span>
+
+        <!-- Mostrar nombre de admin y logout cuando está logueado -->
+        <span id="adminTopbar" style="display: none">
+          <strong>Admin conectado</strong>
+          <button onclick="logout()">Cerrar sesión</button>
+        </span>
+      </div>
+    </header>
+
+    <div id="paginaPrincipal">
+      <!-- Navegación -->
+      <nav class="navbar">
+  <!-- Botón hamburguesa (visible solo en móvil) -->
+  <button class="menu-toggle" id="menu-toggle">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- Menú de navegación -->
+  <div class="nav-links" id="nav-links">
+    <a href="#LaBarberia">LA BARBERIA</a>
+    <a href="#Barberos">BARBEROS</a>
+    <a href="#sectionServicios">SERVICIOS</a>
+    <a href="#Turnos">TURNOS</a>
+    <!-- Agregamos las opciones del topbar -->
+    <a href="#" id="linkLogin" onclick="mostrarLogin()">INGRESAR</a>
+    <a href="#" id="linkLogout" style="display: none" onclick="logout()">CERRAR SESIÓN</a>
+  </div>
+</nav>
+
+
+      <!-- Imagen principal -->
+      <section class="hero-section"></section>
+
+      <!-- SECCIÓN: La Barbería -->
+      <section class="la-barberia" id="LaBarberia">
+        <div class="la-barberia-contenido">
+          <h2>LA BARBERÍA</h2>
+          <p>
+            ¡BIENVENIDOS A BARBERÍA ESTILO CLÁSICO, DONDE LA TRADICIÓN Y LA
+            MODERNIDAD SE UNEN PARA BRINDARTE LA MEJOR EXPERIENCIA EN CUIDADO
+            PERSONAL MASCULINO.
+          </p>
+          <p>
+            FUNDADA EN 2018 EN EL CORAZÓN DEL BARRIO PUNTA CARRETAS, ESTILO
+            CLÁSICO NACIÓ CON LA MISIÓN DE RECUPERAR EL ARTE DEL BUEN CORTE Y EL
+            CUIDADO DEL HOMBRE ACTUAL.
+          </p>
+          <p>
+            DISFRUTÁ DE UN AMBIENTE RELAJADO, ATENCIÓN DE BARBEROS
+            PROFESIONALES, PRODUCTOS DE ALTA CALIDAD Y UN SERVICIO PERSONALIZADO
+            QUE GARANTIZA QUE CADA CLIENTE SE RETIRE CON UN LOOK IMPECABLE.
+          </p>
+        </div>
+        <div class="la-barberia-imagen">
+          <img src="img/sillaBarbero.png" alt="Interior de la barbería" />
+        </div>
+      </section>
+
+      <!-- SECCIÓN: Barberos -->
+      <section class="barberos" id="Barberos">
+        <h2>NUESTROS BARBEROS</h2>
+        <p class="intro">
+          En Estilo Clásico, cada corte es una experiencia. Nuestro equipo está
+          formado por barberos profesionales, apasionados por su oficio y
+          expertos en técnicas clásicas y modernas. No solo dominan la tijera y
+          la navaja, sino que también entienden la importancia de un buen trato
+          y una atención personalizada. <br />
+          Confiá en ellos para llevar tu estilo al siguiente nivel.
+        </p>
+
+        <div class="barberos-grid-manual">
+          <!-- 1 -->
+          <div class="barbero-card grande">
+            <img src="img/gonzalo.png" alt="Gonzalo" />
+            <div class="info">
+              <h3>Gonzalo</h3>
+              <p>Barbero</p>
+            </div>
+          </div>
+
+          <!-- 2 -->
+          <div class="barbero-card grande">
+            <img src="img/bruno.png" alt="Bruno" />
+            <div class="info">
+              <h3>Bruno</h3>
+              <p>Barbero</p>
+            </div>
+          </div>
+
+          <!-- 3 -->
+          <div class="barbero-card chica">
+            <img src="img/nicolas.png" alt="Nicolás" />
+            <div class="info">
+              <h3>Nicolás</h3>
+              <p>Corte Personalizado</p>
+            </div>
+          </div>
+
+          <!-- 4 -->
+          <div class="barbero-card chica">
+            <img src="img/felipe.png" alt="Felipe" />
+            <div class="info">
+              <h3>Felipe</h3>
+              <p>Afeitado clásico</p>
+            </div>
+          </div>
+
+          <!-- 5 -->
+          <div class="barbero-card chica">
+            <img class="imagenCentrada" src="img/fernando.png" alt="Fernando" />
+            <div class="info">
+              <h3>Fernando</h3>
+              <p>Barbero</p>
+            </div>
+          </div>
+
+          <!-- 6 -->
+          <div class="barbero-card chica">
+            <img src="img/franco.png" alt="Franco" />
+            <div class="info">
+              <h3>Franco</h3>
+              <p>Estilista</p>
+            </div>
+          </div>
+
+          <!-- 7 -->
+          <div class="barbero-card grande">
+            <img src="img/ricardo.png" alt="Ricardo" />
+            <div class="info">
+              <h3>Ricardo</h3>
+              <p>Barbero</p>
+            </div>
+          </div>
+
+          <!-- 8 -->
+          <div class="barbero-card grande">
+            <img src="img/gabriel.png" alt="Gabriel" />
+            <div class="info">
+              <h3>Gabriel</h3>
+              <p>Diseño y perfilado de barba</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: Servicios -->
+      <section class="servicios" id="sectionServicios">
+        <div class="header">
+          <h1>SERVICIOS</h1>
+        </div>
+
+        <div class="contenedor">
+          <div class="grid">
+            <div class="item">
+              <h3>Corte clásico</h3>
+              <p>
+                Corte clásico adaptado a la preferencia del cliente. Ideal para
+                quienes buscan un estilo tradicional o un mantenimiento rápido
+                del look.
+              </p>
+              <p><strong>Precio: UYU 500</strong></p>
+            </div>
+            <div class="item">
+              <h3>Tinta de cabello</h3>
+              <p>
+                Aplicación de color sobre el cabello con productos
+                profesionales. Ideal para cubrir canas o cambiar el tono de
+                forma natural y pareja.
+              </p>
+              <p><strong>Precio: UYU 700</strong></p>
+            </div>
+            <div class="item">
+              <h3>Corte personalizado</h3>
+              <p>
+                Corte detallado y estilizado según las características del
+                rostro y preferencias del cliente, con asesoramiento
+                personalizado del barbero.
+              </p>
+              <p><strong>Precio: UYU 900</strong></p>
+            </div>
+            <div class="item">
+              <h3>Afeitado y perfilado</h3>
+              <p>
+                Afeitado clásico con toalla caliente, uso de navaja y perfilado
+                definido para un estilo limpio y elegante.
+              </p>
+              <p><strong>Precio: UYU 200</strong></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: Promociones -->
+      <section class="promociones" id="Turnos">
+        <div class="header">
+          <h2>PROMOCIONES</h2>
+        </div>
+        <div class="contenedor">
+          <div class="grid">
+            <div class="item">
+              <h3>Promo 1</h3>
+              <p>Corte Clásico + Afeitado a Navaja</p>
+              <p><strong>Precio: UYU 600</strong></p>
+            </div>
+            <div class="item">
+              <h3>Promo 2</h3>
+              <p>Corte Personalizado + Perfilado de Barba</p>
+              <p><strong>Precio: UYU 850</strong></p>
+            </div>
+            <div class="item">
+              <h3>Promo 3</h3>
+              <p>Corte Clásico + Tinta de Cabello</p>
+              <p><strong>Precio: UYU 990</strong></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="reserva">
+        <h2>RESERVA TU TURNO</h2>
+        <button class="btn-turno" id="btnReservaTuTurno">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            fill="currentColor"
+            viewBox="0 0 16 16"
+            style="vertical-align: middle; margin-right: 8px"
+          >
+            <path
+              d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v1H0V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM0 4v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4H0zm4 2h2v2H4V6zm3 0h2v2H7V6zm3 0h2v2h-2V6zM4 9h2v2H4V9zm3 0h2v2H7V9zm3 0h2v2h-2V9z"
+            />
+          </svg>
+          SOLICITÁ TU TURNO
+        </button>
+      </section>
+      <section class="info-footer">
+        <div class="info-grid">
+          <!-- Ubicación -->
+          <div class="footer-section">
+            <h3>Estamos aquí</h3>
+            <img src="img/image.png" alt="Mapa ubicación" class="mapa" />
+          </div>
+
+          <!-- Newsletter -->
+          <div class="footer-section">
+            <h3>Suscribite</h3>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Tu email" required />
+              <button type="submit">Enviar</button>
+            </form>
+          </div>
+
+          <!-- Redes Sociales -->
+          <div class="footer-section">
+            <h3>Seguinos</h3>
+            <ul class="redes-sociales">
+              <li class="it">
+                <a
+                  href="https://www.instagram.com/barberia.classic/?hl=es"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    src="img/pngInsta.png"
+                    alt="Instagram"
+                    class="logo-circular"
+                  />
+                  <span>Instagram</span>
+                </a>
+              </li>
+              <li class="it">
+                <a
+                  href="https://www.facebook.com/barberia.classic/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    src="img/facebookLogo.png"
+                    alt="Facebook"
+                    class="logo-circular"
+                  />
+                  <span>Facebook</span>
+                </a>
+              </li>
+              <li class="it">
+                <a
+                  href="https://www.google.com/maps"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    src="img/googleLogoBlanco_transparente.png"
+                    alt="Google"
+                  />
+                  <span>Google</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>© 2025 Barbería Estilo Clásico. Todos los derechos reservados.</p>
+      </footer>
+    </div>
+    <!-- Ingreso de usuario -->
+    <div id="divIngreso" style="display: none">
+      <h2>Login</h2>
+      
+      <form id="formLogin">
+        <label
+          >Ingrese el usuario
+          <input type="text" id="usuario" value="admin@barberia.com"
+        /></label>
+        <label
+          >Ingrese la contraseña <input type="password" id="pass" value="Barberia"
+        /></label>
+        <input type="button" value="Login" id="btnLoginForm" />
+      </form><br>
+      <button class="btn-volver" id="volverPaginaPrincipal">Volver</button><br>
+    </div>
+
+    <!-- Tabla de Administrador -->
+    <div id="divTablaAdmin">
+      <button id="btnResponsiveLogout" onclick="logout()">Cerrar sesión</button>
+      <h2 class="tabla-reservas">Tabla de reservas</h2>
+      <section class="contenedor-tabla">
+        <table id="tablaTurnos">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Teléfono</th>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Barbero</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoTablaTurnos"></tbody>
+        </table>
+      </section>
+      
+    </div>
+
+    <!-- Reserva de usuario -->
+    <div id="SeleccionServicios">
+      <div id="pantallaServicios">
+        <section class="lista-servicios">
+          <h1>Reservas</h1>
+          <h2>Elegí un servicio</h2>
+          <div class="servicio">
+            <div class="info-servicio">
+              <h2 class="tipoServicio">Corte de pelo</h2>
+              <p>$400</p>
+            </div>
+            <button class="btn-agendar">Agendar</button>
+          </div>
+
+          <div class="servicio">
+            <div class="info-servicio">
+              <h2 class="tipoServicio">Afeitado</h2>
+              <p>$300</p>
+            </div>
+            <button class="btn-agendar">Agendar</button>
+          </div>
+
+          <div class="servicio">
+            <div class="info-servicio">
+              <h2 class="tipoServicio">Corte + Barba</h2>
+              <p>$600</p>
+            </div>
+            <button class="btn-agendar">Agendar</button>
+          </div>
+          <div class="acciones-navegacion">
+            <button class="btn-volver" id="volverPaginaPrincipal">Volver</button>
+          </div>
+        </section>
+      </div>
+
+      <div id="pantallaAgendamiento" class="oculto">
+        <h2>Seleccioná una fecha</h2>
+        <p>
+          <strong>Fecha seleccionada:</strong>
+          <span id="resumenFechaAgendamiento"></span>
+        </p>
+        <div class="calendar-swiper-container">
+          <div class="swiper-wrapper"></div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
+        </div>
+        <div class="grupo-filtros">
+          <button
+            class="btn-filtro"
+            id="btnManiana"
+            onclick="filtrarHoras('mañana')"
+          >
+            Mañana
+          </button>
+          <button
+            class="btn-filtro"
+            id="btnTarde"
+            onclick="filtrarHoras('tarde')"
+          >
+            Tarde
+          </button>
+        </div>
+
+        <h2>Seleccioná una hora</h2>
+        <div class="grupo-horas" id="grupoHoras"></div>
+
+        <label for="selectEmpleado">Empleado</label>
+        <select id="selectEmpleado">
+          <option value>Cualquiera</option>
+          <option value="gonzalo">Gonzalo</option>
+          <option value="bruno">Bruno</option>
+          <option value="nicolas">Nicolas</option>
+          <option value="felipe">Felipe</option>
+          <option value="fernando">Fernando</option>
+          <option value="franco">Franco</option>
+          <option value="ricardo">Ricardo</option>
+          <option value="gabriel">Gabriel</option>
+        </select>
+
+        <br /><br />
+        <div class="acciones-navegacion">
+          <button class="btn-volver" onclick="volverAServicios()">
+            Volver
+          </button>
+          <button class="btn-reservar" onclick="pasarADatosCliente()">
+            Confirmar reserva
+          </button>
+        </div>
+      </div>
+
+      <div id="pantallaDatosCliente" class="oculto">
+        <h2>Completa tus datos</h2>
+
+        <div class="resumen-reserva">
+          <h3>Tu Reserva:</h3>
+          <p><strong>Servicio:</strong> <span id="resumenServicio"></span></p>
+          <p><strong>Fecha:</strong> <span id="resumenFecha"></span></p>
+          <p><strong>Hora:</strong> <span id="resumenHora"></span></p>
+          <p><strong>Empleado:</strong> <span id="resumenEmpleado"></span></p>
+        </div>
+        <br />
+
+        <div class="campo-formulario">
+          <label for="inputNombre">Nombre*</label>
+          <input
+            type="text"
+            id="inputNombre"
+            placeholder="Tu nombre"
+            required
+            aria-describedby="errorNombre"
+          />
+          <p id="errorNombre" class="mensaje-error oculto">
+            El nombre es obligatorio.
+          </p>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="inputTelefono">Teléfono celular*</label>
+          <input
+            type="tel"
+            id="inputTelefono"
+            placeholder="Ej: 099123456"
+            required
+            aria-describedby="errorTelefono"
+          />
+          <p id="errorTelefono" class="mensaje-error oculto">
+            Teléfono inválido. Debe contener solo números y tener entre 8 y 15
+            dígitos.
+          </p>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="inputEmail">Email*</label>
+          <input
+            type="email"
+            id="inputEmail"
+            placeholder="tuemail@ejemplo.com"
+            required
+            aria-describedby="errorEmail"
+          />
+          <p id="errorEmail" class="mensaje-error oculto">Email inválido.</p>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="inputNotas">Notas (opcional)</label>
+          <textarea
+            id="inputNotas"
+            placeholder="Algún comentario o preferencia para tu reserva..."
+            rows="3"
+          ></textarea>
+        </div>
+
+        <br />
+        <div class="acciones-navegacion">
+          <button class="btn-volver" onclick="volverAAgendamiento()">
+            Volver
+          </button>
+          <button class="btn-reservar" onclick="confirmarReserva()">
+            Confirmar Reserva
+          </button>
+        </div>
+
+        <div id="mensajeConfirmacion" class="oculto mensaje-exito">
+          <p>¡Reserva enviada con éxito!</p>
+          <p>Recibirás un email de confirmación en breve.</p>
+        </div>
+
+        <div id="mensajeErrorReserva" class="oculto mensaje-error">
+        </div>
+        
+      </div>
+    </div>
+  </body>
+</html>
